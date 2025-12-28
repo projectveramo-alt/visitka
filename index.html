@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>География Просто | Вербицкая Г.И. | Подготовка к ОГЭ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-snap-type: y mandatory; overflow-x: hidden; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            line-height: 1.7; 
+            color: #2d4a3a; 
+            background: linear-gradient(180deg, #f0f8f0 0%, #e8f5e8 100%);
+            scroll-behavior: smooth;
+        }
+        .screen { 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            padding: 40px 24px; 
+            max-width: 414px; 
+            margin: 0 auto;
+            scroll-snap-align: start;
+            position: relative;
+        }
+        .screen-1 { 
+            /* Акварельные зеленые */
+            background: linear-gradient(135deg, #a8d5ba 0%, #b2d8c1 40%, #89c997 100%); 
+            color: #1a3c2a; 
+            text-align: center;
+        }
+        .screen-2 { 
+            background: rgba(255,255,255,0.95); 
+            box-shadow: 0 -20px 40px rgba(168,213,186,0.2);
+        }
+        
+        h1 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: clamp(2.8rem, 9vw, 4.5rem); 
+            margin-bottom: 20px; 
+            color: #1a3c2a;
+            font-weight: 700;
+            opacity: 0; 
+            transform: translateY(50px); 
+            animation: slideInUp 1.2s ease 0.3s forwards;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+        .lead { 
+            font-size: clamp(1.1rem, 4.5vw, 1.4rem); 
+            margin-bottom: 12px; 
+            color: #1a3c2a;
+            font-weight: 400;
+            text-shadow: 1px 1px 1px rgba(255,255,255,0.9);
+        }
+        .cta-primary { 
+            display: inline-block; 
+            background: rgba(255,255,255,0.9); 
+            color: #1a3c2a !important;
+            padding: 20px 48px; 
+            border-radius: 50px; 
+            text-decoration: none; 
+            font-size: 1.3rem; 
+            font-weight: 700; 
+            margin: 32px 0;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 30px rgba(168,213,186,0.4);
+            border: 1px solid rgba(168,213,186,0.6);
+        }
+        .cta-primary:hover { 
+            transform: translateY(-8px); 
+            background: #ffffff;
+            box-shadow: 0 25px 50px rgba(168,213,186,0.6);
+        }
+        .urgency { 
+            font-size: 1.1rem; 
+            margin-top: 24px; 
+            color: #2d4a3a;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+        
+        .features { display: grid; gap: 24px; margin: 40px 0; }
+        .feature { 
+            display: flex; gap: 20px; 
+            padding: 28px; 
+            background: rgba(255,255,255,0.7); 
+            border-radius: 24px; 
+            border: 1px solid rgba(168,213,186,0.4);
+            opacity: 0; 
+            transform: translateY(40px); 
+            transition: all 0.6s ease;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+        .feature.visible { 
+            opacity: 1; 
+            transform: translateY(0);
+        }
+        .feature:hover { 
+            transform: translateY(-8px); 
+            background: rgba(255,255,255,0.9);
+            box-shadow: 0 20px 40px rgba(168,213,186,0.3);
+        }
+        .icon { 
+            width: 72px; height: 72px; 
+            background: linear-gradient(135deg, #89c997, #a8d5ba); 
+            border-radius: 20px; 
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 1.8rem; 
+            color: #1a3c2a;
+            flex-shrink: 0;
+        }
+        .feature h3 { font-size: 1.3rem; margin-bottom: 8px; color: #1a3c2a; }
+        .feature p { color: #2d4a3a; opacity: 0.9; }
+        
+        .testimonials { 
+            margin-top: 48px; 
+            border-radius: 24px;
+            background: rgba(255,255,255,0.6);
+            padding: 32px;
+            border: 1px solid rgba(168,213,186,0.3);
+            backdrop-filter: blur(10px);
+        }
+        .testimonial { 
+            text-align: center; 
+            display: none;
+        }
+        .testimonial.active { 
+            display: block;
+        }
+        .testimonial-author { 
+            font-weight: 600; 
+            color: #1a3c2a; 
+            margin-top: 16px;
+        }
+        
+        .telegram-float { 
+            position: fixed; bottom: 30px; right: 30px; 
+            width: 80px; height: 80px; 
+            background: linear-gradient(135deg, #10b981, #34d399); 
+            border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 2.2rem; color: #ffffff; 
+            box-shadow: 0 15px 40px rgba(16,185,129,0.4); 
+            transition: all 0.4s; 
+            z-index: 100; 
+            text-decoration: none;
+        }
+        .telegram-float:hover { 
+            transform: scale(1.15); 
+            box-shadow: 0 25px 60px rgba(16,185,129,0.5);
+        }
+        
+        @keyframes slideInUp { to { opacity: 1; transform: translateY(0); } }
+        
+        @media (max-width: 414px) { 
+            .screen { padding: 32px 20px; } 
+            .feature { padding: 24px 20px; flex-direction: column; text-align: center; }
+            .icon { width: 60px; height: 60px; font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <section class="screen screen-1">
+        <h1>География Просто</h1>
+        <p class="lead">44 года опыта преподавания географии</p>
+        <p class="lead">Вербицкая Г.И. — ваш проводник к 100 баллам на ОГЭ</p>
+        
+        <a href="https://t.me/geo_prosto_oge" class="cta-primary" target="_blank">
+            <i class="fab fa-telegram-plane"></i> Начать подготовку сейчас
+        </a>
+        
+        <p class="urgency">
+            Запишитесь сегодня — места ограничены!<br>
+            Получите диагностический тест БЕСПЛАТНО при первом уроке
+        </p>
+    </section>
+    
+    <section class="screen screen-2">
+        <h2 style="text-align: center; font-size: clamp(1.8rem, 6vw, 2.5rem); margin-bottom: 16px; color: #1a3c2a;">
+            Почему тысячи учеников выбирают именно меня?
+        </h2>
+        
+        <div class="features" id="features">
+            <div class="feature">
+                <div class="icon"><i class="fas fa-trophy"></i></div>
+                <div>
+                    <h3>Гарантия результата</h3>
+                    <p>44 года подряд вывожу учеников на 80+ баллов. Стройная система, проверенная временем.</p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="icon"><i class="fas fa-brain"></i></div>
+                <div>
+                    <h3>Простые объяснения</h3>
+                    <p>Сложные темы объясняю так, что понимают даже "двоечники". География становится любимым предметом.</p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="icon"><i class="fas fa-clock"></i></div>
+                <div>
+                    <h3>Экономия времени</h3>
+                    <p>Индивидуальный план подготовки. Знания "въезжают" быстро и надолго, без зубрежки.</p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="icon"><i class="fas fa-users"></i></div>
+                <div>
+                    <h3>Реальные результаты</h3>
+                    <p>Ученики сдают ОГЭ на 85-100 баллов. Ваша пятерка уже ждет!</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="testimonials">
+            <div class="testimonial active">
+                <p style="font-size: 1.1rem; font-style: italic; margin-bottom: 12px;">
+                    "С 35 баллов до 92! Вербицкая Г.И. — волшебница географии!"
+                </p>
+                <div class="testimonial-author">Анастасия, 9 класс</div>
+            </div>
+            <div class="testimonial">
+                <p style="font-size: 1.1rem; font-style: italic; margin-bottom: 12px;">
+                    "Объясняет так понятно! ОГЭ сдала на 98 баллов. Рекомендую всем!"
+                </p>
+                <div class="testimonial-author">Дмитрий, 9 класс</div>
+            </div>
+        </div>
+    </section>
+    
+    <a href="https://t.me/geo_prosto_oge" class="telegram-float" target="_blank" title="Telegram @geo_prosto_oge">
+        <i class="fab fa-telegram-plane"></i>
+    </a>
+
+    <script>
+        function animateFeatures() {
+            const features = document.querySelectorAll('.feature');
+            features.forEach((feature, index) => {
+                setTimeout(() => {
+                    feature.classList.add('visible');
+                }, index * 200);
+            });
+        }
+        
+        let currentTestimonial = 0;
+        const testimonials = document.querySelectorAll('.testimonial');
+        
+        function nextTestimonial() {
+            testimonials[currentTestimonial].classList.remove('active');
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            testimonials[currentTestimonial].classList.add('active');
+        }
+        
+        setInterval(nextTestimonial, 4000);
+        
+        window.addEventListener('load', () => {
+            animateFeatures();
+        });
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
